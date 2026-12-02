@@ -1,0 +1,48 @@
+?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kino.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Frame
+               CornerRadius="15"
+               Margin="10"
+               Padding="10"        
+                <VerticalStackLayout>
+                <Entry Placeholder="podaj imię..." x:Name="ImieEntry"/>
+                <Entry Placeholder="podaj Nazwisko..." x:Name="NazwiskoEntry"/>
+                <Picker Title="Tytuły"/>
+                <Stepper Minimum="0" Maximum="6" Increment="1"/>
+                <Label Text="{Binding Source={x:Reference biletyStepper},Path=Value,StringFormat='ilość biletów':{0:f0}"/>
+        
+                <HorizontalStackLayout>
+                    <Label Text="Zniżka uczniowska(-20%)"/>
+                    <Switch IsToggled="False"/>
+                    <Label Text="{Binding Source={x:Reference ImieEntry},Path=Text,StringFormat='Imie:{0'}"}/>
+                    <Label Text="{Binding Source={x:Reference NazwiskoEntry},Path=Text,StringFormat='Nazwisko:{0'}"}/>
+                    <Label Text="{Binding Source={x:Reference },Path=Text,StringFormat='Imie:{0'}"}/>
+
+                </HorizontalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+        <Frame
+    CornerRadius="15"
+    Margin="10"
+    Padding="10"
+       <Button Text="Dodaj przekąske"/>
+        </Frame>
+        
+            <Frame
+                 CornerRadius="15"
+                Margin="10"
+                Padding="10"
+
+                <Button Text="KUP BILET"/>
+        </Frame>
+      
+    </ScrollView>
+
+</ContentPage>
