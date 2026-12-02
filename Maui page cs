@@ -1,0 +1,54 @@
+using MauiApp4.Methods;
+using System.Collections.ObjectModel;
+
+namespace MauiApp4
+{
+    public partial class MainPage : ContentPage
+    {
+
+        List<string> titlelist = new List<string>() 
+        {
+        
+        "Rocky",
+        "bad boys",
+        "Lorax",
+        "Akademia Pana kleksa",
+        
+        };
+
+        List<string> przekaskiList = new List<string>()
+        {
+        "pepsi",
+         "nachos",
+         "popcorn",
+         "żelki",
+        };
+
+
+        ObservableCollection<dodatek> koszykLista = {};
+
+
+
+
+
+        public MainPage()
+        {
+            IntializentCompoment();
+            tytulPicker.ItemSource = TitleList;
+            przekaskiPicker.ItemSource = przekaskiList;
+            koszyk.ItemSource = koszykLisra;
+        }
+
+        private void dodajprzekaski(object? sender, EventArgs e)
+        {
+
+            przekaskilabel.Text += "/n" + przekaskiPicker.SelectedItem;
+            koszykLista.Add(przekaskiList.First());
+            
+        }
+        private void KupBilet(object? sender, EventArgs e)
+        {
+            DisplayAlert("OK,"OK","OK",);
+        }
+    }
+}
